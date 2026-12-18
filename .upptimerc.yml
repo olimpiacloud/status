@@ -1,0 +1,142 @@
+owner: olimpiacloud
+repo: status
+user-agent: olimpiacloud
+secrets: []
+skipDeleteIssues: true
+skipDescriptionUpdate: true
+
+sites:
+  - name: Consola
+    slug: consola
+    url: https://olimpia.dev/version
+    icon: https://olimpia.dev/favicon.svg
+  - name: API
+    slug: api
+    url: https://api.olimpia.dev/health
+    icon: https://olimpia.dev/favicon.svg
+  - name: Despliegues
+    slug: despliegues
+    url: https://builder.olimpia.dev/
+    expectedStatusCodes: [404]
+    icon: https://olimpia.dev/favicon.svg
+  - name: Apps
+    slug: apps
+    url: https://olimpia-tunnel.olimpia.cc/
+    expectedStatusCodes: [418]
+    icon: https://olimpia.dev/favicon.svg
+  - name: Bases de datos públicas
+    slug: bases-de-datos
+    check: tcp
+    url: db.olimpia.cc
+    port: 5432
+    body: "\0\0\0\x10\0\x03\0\0user\0x\0\0"
+    __dangerous__body_down_if_text_missing: "accept only encrypted connections"
+    icon: https://olimpia.dev/favicon.svg
+  - name: Buckets
+    slug: buckets
+    url: https://t3.storage.dev/
+    maxRedirects: 0
+    icon: https://olimpia.dev/favicon.svg
+  - name: Olimpia Email
+    slug: email
+    url: https://smtp.olimpia.dev/api/health
+    icon: https://olimpia.dev/favicon.svg
+  - name: Documentación
+    slug: documentacion
+    url: https://docs.olimpia.dev/
+    icon: https://olimpia.dev/favicon.svg
+
+status-website:
+  baseUrl: /status
+  name: Olimpia
+  logoUrl: https://olimpia.dev/favicon.svg
+  logoHref: https://olimpia.dev
+  hideNavLogo: true
+  favicon: https://olimpiacloud.github.io/status/olimpia-180.png
+  faviconSvg: https://olimpiacloud.github.io/status/favicon.svg
+  themeUrl: https://olimpiacloud.github.io/status/olimpia.css
+  introTitle: Estado de Olimpia
+  introMessage: Cada servicio se comprueba cada pocos minutos desde fuera de Olimpia.
+  navbar:
+    - title: Ir a la consola
+      href: https://olimpia.dev/dashboard
+
+i18n:
+  locale: es-AR
+  activeIncidents: Incidentes en curso
+  allSystemsOperational: Todos los servicios funcionan
+  degradedPerformance: Algunos servicios funcionan con lentitud
+  partialOutage: Interrupción en parte de los servicios
+  completeOutage: Interrupción general
+  incidentReport: "Ver el incidente #$NUMBER →"
+  activeIncidentSummary: "Desde el $DATE, con $POSTS actualizaciones"
+  incidentTitle: Incidente $NUMBER
+  incidentDetails: Detalle del incidente
+  incidentFixed: Resuelto
+  incidentOngoing: En curso
+  incidentOpenedAt: Inicio
+  incidentClosedAt: Fin
+  incidentViewOnGitHub: Ver en GitHub y suscribirse
+  incidentCommentSummary: "$DATE, por $AUTHOR"
+  incidentBack: ← Volver a todos los incidentes
+  pastIncidents: Incidentes anteriores
+  pastIncidentsResolved: "Resuelto en $MINUTES minutos, con $POSTS actualizaciones"
+  liveStatus: Servicios
+  overallUptime: "Disponibilidad: $UPTIME"
+  overallUptimeTitle: Disponibilidad
+  averageResponseTime: "Respuesta media: $TIME ms"
+  averageResponseTimeTitle: Respuesta media
+  sevelDayResponseTime: Respuesta en 7 días
+  responseTimeMs: Tiempo de respuesta (ms)
+  up: 🟩 Funciona
+  down: 🟥 Interrumpido
+  degraded: 🟨 Lento
+  ms: ms
+  url: Servicio
+  status: Estado
+  history: Historial
+  responseTime: Respuesta
+  responseTimeDay: Respuesta en 24 horas
+  responseTimeWeek: Respuesta en 7 días
+  responseTimeMonth: Respuesta en 30 días
+  responseTimeYear: Respuesta en 1 año
+  uptime: Disponibilidad
+  uptimeDay: Disponibilidad en 24 horas
+  uptimeWeek: Disponibilidad en 7 días
+  uptimeMonth: Disponibilidad en 30 días
+  uptimeYear: Disponibilidad en 1 año
+  responseTimeGraphAlt: Gráfico de tiempo de respuesta
+  loading: Cargando
+  navGitHub: GitHub
+  footer: "¿Tienes un problema que no aparece aquí? Escribe a [hola@olimpia.dev](mailto:hola@olimpia.dev). Página hecha con [Upptime](https://upptime.js.org)."
+  rateLimitExceededTitle: Demasiadas consultas
+  rateLimitExceededIntro: GitHub limita las consultas por hora desde cada conexión. Vuelve a intentarlo dentro de una hora.
+  rateLimitExceededWhatDoesErrorMean: Qué significa
+  rateLimitExceededErrorMeaning: Esta página lee el estado desde GitHub, que permite 60 consultas por hora desde cada conexión.
+  rateLimitExceededErrorHowCanFix: Cómo seguir
+  rateLimitExceededErrorFix: Espera una hora o agrega un token de acceso personal de GitHub.
+  rateLimitExceededGeneratePAT: Cómo crear un token de acceso personal
+  rateLimitExceededHasSet: Ya hay un token guardado.
+  rateLimitExceededRemoveToken: Quitar el token
+  rateLimitExceededGitHubPAT: Token de acceso personal de GitHub
+  rateLimitExceededCopyPastePAT: Pega tu token
+  rateLimitExceededSaveToken: Guardar el token
+  errorTitle: No se pudo consultar el estado
+  errorIntro: Hubo un error al leer los datos más recientes.
+  errorText: Vuelve a intentarlo en unos minutos.
+  errorHome: Volver al inicio
+  pastScheduledMaintenance: Mantenimientos anteriores
+  scheduledMaintenance: Mantenimientos programados
+  scheduledMaintenanceSummaryStarted: "Empezó el $DATE y dura $DURATION minutos"
+  scheduledMaintenanceSummaryStarts: "Empieza el $DATE y dura $DURATION minutos"
+  startedAt: Inicio
+  startsAt: Inicio
+  duration: Duración
+  durationMin: "$DURATION minutos"
+  incidentCompleted: Terminado
+  incidentScheduled: Programado
+  duration24H: 24 h
+  duration7D: 7 d
+  duration30D: 30 d
+  duration1Y: 1 año
+  durationAll: Todo
