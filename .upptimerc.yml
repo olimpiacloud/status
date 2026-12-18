@@ -47,6 +47,9 @@ sites:
     slug: documentacion
     url: https://docs.olimpia.dev/
     icon: https://olimpia.dev/favicon.svg
+  - name: Prueba
+    slug: prueba
+    url: https://olimpia.dev/prueba-de-caida
 
 status-website:
   baseUrl: /status
