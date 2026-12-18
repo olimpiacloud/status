@@ -146,10 +146,20 @@ html body {
   outline: 2px solid var(--up-border-left-color);
   outline-offset: 3px;
 }
-@media (max-width: 40rem) {
-  #sapper article.graph {
-    background-image: none;
-  }
+#sapper article.graph {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  background-image: none;
+}
+#sapper article.graph h4 {
+  margin: 0;
+}
+#sapper article.graph > div:nth-of-type(2),
+#sapper section:has(canvas),
+#sapper section:has(h1 .tag.up, h1 .tag.down) :is(dt, dd):nth-of-type(2) {
+  display: none;
 }
 @media (max-width: 40rem) {
   #sapper form.r > div:first-child label {
