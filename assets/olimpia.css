@@ -151,3 +151,8 @@ html body {
     background-image: none;
   }
 }
+@media (max-width: 40rem) {
+  #sapper form.r > div:first-child label {
+    margin-left: 0;
+  }
+}
