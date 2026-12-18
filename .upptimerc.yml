@@ -4,6 +4,8 @@ user-agent: olimpiacloud
 secrets: []
 skipDeleteIssues: true
 skipDescriptionUpdate: true
+skipTopicsUpdate: true
+skipHomepageUpdate: true
 
 sites:
   - name: Consola
