@@ -151,3 +151,14 @@ html body {
     background-image: none;
   }
 }
+@media (max-width: 40rem) {
+  #sapper form.r > div:first-child label {
+    margin-left: 0;
+  }
+}
+#sapper:not(:has(main > header)) {
+  --sky: 11rem;
+}
+#sapper:not(:has(main > header)) main {
+  margin-top: 7rem;
+}
