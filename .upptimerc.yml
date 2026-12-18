@@ -67,7 +67,7 @@ status-website:
       href: https://olimpia.dev/dashboard
 
 i18n:
-  locale: es-AR
+  locale: es-ES
   activeIncidents: Incidentes en curso
   allSystemsOperational: Todos los servicios funcionan
   degradedPerformance: Algunos servicios funcionan con lentitud

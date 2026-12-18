@@ -44,3 +44,14 @@ jobs:
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
           SECRETS_CONTEXT: '{}'
+      - name: Spanish incident titles
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue list --label status --state open --json number,title \
+            --jq '.[] | select(.title | test(" is down$")) | "\(.number)\t\(.title | sub("^🛑 "; "") | sub(" is down$"; ""))"' |
+          while IFS=$'\t' read -r number name; do
+            gh issue edit "$number" --title "🛑 Interrupción en $name"
+          done

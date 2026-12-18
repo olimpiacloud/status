@@ -156,3 +156,9 @@ html body {
     margin-left: 0;
   }
 }
+#sapper:not(:has(main > header)) {
+  --sky: 11rem;
+}
+#sapper:not(:has(main > header)) main {
+  margin-top: 7rem;
+}
