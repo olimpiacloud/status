@@ -38,12 +38,24 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Check endpoint status
+        id: check
+        continue-on-error: true
         uses: upptime/uptime-monitor@v1.46.5
         with:
           command: "update"
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
           SECRETS_CONTEXT: '{}'
+      - name: Retry the push
+        if: ${{ steps.check.outcome == 'failure' }}
+        run: |
+          test -n "$(git log --oneline '@{upstream}..')"
+          for wait in 5 10 20 40 60; do
+            git push && exit 0
+            sleep "$wait"
+            git pull --rebase || true
+          done
+          exit 1
       - name: Spanish incident titles
         if: ${{ always() }}
         env:
