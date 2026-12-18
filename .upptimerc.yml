@@ -49,7 +49,7 @@ sites:
     icon: https://olimpia.dev/favicon.svg
   - name: Prueba
     slug: prueba
-    url: https://olimpia.dev/prueba-de-caida
+    url: https://olimpia.dev/version
 
 status-website:
   baseUrl: /status
