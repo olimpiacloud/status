@@ -1,52 +1,41 @@
 @font-face {
-  font-family: "Geist";
+  font-family: "Hanken Grotesk";
   font-weight: 100 900;
   font-display: swap;
-  src: url(geist.woff2) format("woff2");
-}
-@font-face {
-  font-family: "Geist Pixel";
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(geist-pixel-square.woff2) format("woff2");
-}
-@font-face {
-  font-family: "Departure Mono";
-  font-display: swap;
-  src: url(departure-mono.woff2) format("woff2");
+  src: url(hanken-grotesk.woff2) format("woff2");
 }
 
 :root {
   color-scheme: light dark;
   --sky: 23rem;
-  --body-background-color: light-dark(#ffffff, #0c0f16);
-  --body-text-color: light-dark(#0e1726, #eaf0fb);
-  --card-background-color: light-dark(#f1f4f8, #151a25);
-  --card-border-color: transparent;
+  --body-background-color: light-dark(#ffffff, #0a1226);
+  --body-text-color: light-dark(#071638, #e9f0fd);
+  --card-background-color: light-dark(#ffffff, #0f1930);
+  --card-border-color: light-dark(#d9e1ee, #22304f);
   --nav-background-color: transparent;
   --nav-border-bottom-color: transparent;
-  --nav-current-border-bottom-color: #ffffff;
-  --up-border-left-color: light-dark(#2f7fe8, #6aa8ff);
+  --nav-current-border-bottom-color: #1457e0;
+  --up-border-left-color: light-dark(#1457e0, #6ea8ff);
   --degraded-border-left-color: light-dark(#c98a12, #e3b04a);
   --down-border-left-color: light-dark(#c8372d, #f0685c);
   --down-background-color: light-dark(#fbecea, #2b1519);
-  --tag-color: light-dark(#ffffff, #0c0f16);
-  --tag-up-background-color: light-dark(#1d63d8, #6aa8ff);
+  --tag-color: light-dark(#ffffff, #0a1226);
+  --tag-up-background-color: light-dark(#1457e0, #6ea8ff);
   --tag-degraded-background-color: light-dark(#8a5d08, #e3b04a);
   --tag-down-background-color: light-dark(#c8372d, #f0685c);
-  --change-background-color: light-dark(#d5e3fa, #22375c);
+  --change-background-color: light-dark(#edf3fc, #22304f);
   --error-button-border-color: transparent;
-  --error-button-background-color: #1d63d8;
+  --error-button-background-color: #1457e0;
   --error-button-color: #ffffff;
   --submit-button-border-color: transparent;
-  --submit-button-background-color: #1d63d8;
+  --submit-button-background-color: #1457e0;
   --submit-button-color: #ffffff;
   --graph-opacity: 1;
   --graph-filter: none;
 }
 
 html body {
-  font-family: "Geist", system-ui, sans-serif;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
 }
 #sapper {
   position: relative;
@@ -58,12 +47,8 @@ html body {
   inset: 0 0 auto;
   z-index: -1;
   height: var(--sky);
-  background:
-    linear-gradient(light-dark(rgb(29 99 216 / 0.82), rgb(8 14 38 / 0.88)) 0 0),
-    url(cielo.webp) center top / max(100%, 2048px) auto no-repeat #2f7fe8;
-  mask:
-    url(rasgado.webp) center bottom / 2880px 72px no-repeat,
-    linear-gradient(#000, #000) top / 100% calc(100% - 71px) no-repeat;
+  background: url(seda.webp) right -6rem top / auto 40rem no-repeat;
+  mask: linear-gradient(#000 55%, transparent);
 }
 #sapper .container {
   max-width: 62rem;
@@ -73,24 +58,30 @@ html body {
   height: 5rem;
   margin: 0;
   padding: 0;
-  color: #fff;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 #sapper nav .container {
   height: 100%;
 }
 #sapper nav ul a {
-  padding: 0.75rem 0;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--body-background-color);
 }
 #sapper nav .logo {
-  font: 22px/1 "Departure Mono", monospace;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+  display: block;
+  width: 7.05rem;
+  height: 2rem;
+  overflow: hidden;
+  background: currentColor;
+  color: inherit;
+  text-indent: -99rem;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 127'%3E%3Cpath d='M0 50A46.5 50 0 0 1 93 50H75.8A29.3 33.49 0 0 0 17.2 50ZM17.2 50H34.4A29.3 33.49 0 0 0 93 50H110.2A46.5 50 0 0 1 17.2 50ZM134.1 99.3Q127.5 99.3 123.1 95.2Q118.7 91.1 118.7 82.1V2H134V79.1Q134 82.4 135.4 83.8Q136.9 85.2 139.2 85.2Q140.4 85.2 141.8 84.9Q143.1 84.7 144.5 84.2V97.2Q141.8 98.3 139.1 98.8Q136.3 99.3 134.1 99.3ZM153.5 98V30.1H168.8V98ZM152.8 19V2H169.5V19ZM179.4 98V30.1H194.8V39.9Q194.9 39.8 194.9 39.7Q197.2 35.7 200.3 33.3Q203.4 30.9 206.9 29.9Q210.3 28.8 213.9 28.8Q219.5 28.8 224.3 30.9Q229.1 33.1 232.5 37.8Q233.1 38.7 233.6 39.6Q233.7 39.4 233.9 39.1Q237.6 33.8 242.6 31.3Q247.7 28.8 253.7 28.8Q262.3 28.8 267.6 32.6Q272.9 36.5 275.3 42.6Q277.8 48.7 277.8 55.7V98H262.6V59.4Q262.6 53.8 261.2 50Q259.9 46.1 257.2 44.1Q254.5 42.1 250.1 42.1Q245.6 42.1 242.6 44.4Q239.5 46.7 237.9 51.3Q236.3 55.9 236.3 62.9V98H221V58.8Q221 50.4 217.9 46.2Q214.8 42.1 209 42.1Q204.4 42.1 201.3 44.4Q198.1 46.7 196.5 51.3Q194.8 55.9 194.8 62.9V98ZM287.7 126.1V30.1H303V39.2Q303.6 38.1 304.4 37.2Q307.9 32.8 312.8 30.8Q317.6 28.8 323.2 28.8Q332.2 28.8 338.9 33.4Q345.6 38.1 349.2 46Q352.8 54 352.8 64.1Q352.8 75 348.8 82.9Q344.8 90.9 338.1 95.1Q331.4 99.3 323.2 99.3Q317.4 99.3 312.5 97.1Q307.6 94.8 304.2 90.4Q303.5 89.6 303 88.6V126.1ZM319.4 85.3Q324.9 85.3 328.9 82.7Q332.9 80 335.2 75.3Q337.4 70.5 337.4 64.1Q337.4 57.7 335.2 52.9Q332.9 48.1 328.9 45.5Q324.9 42.9 319.4 42.9Q314.1 42.9 310 45.5Q306 48.2 303.8 53Q301.6 57.7 301.6 64.1Q301.6 70.5 303.8 75.2Q306 80 310 82.7Q314.1 85.3 319.4 85.3ZM360.9 98V30.1H376.2V98ZM360.2 19V2H377V19ZM433.8 98 432.8 88.6Q432.5 89.1 432.1 89.6Q428.5 94.5 423.5 96.9Q418.6 99.3 412.6 99.3Q405.1 99.3 399.2 96.5Q393.4 93.8 390.2 88.8Q386.9 83.8 386.9 77.3Q386.9 71.5 389.3 67.4Q391.7 63.3 395.5 61Q398.9 58.9 403.3 58Q407.7 57.2 412.5 57.2H432.6V55.2Q432.6 48.6 428.6 45.2Q424.6 41.8 417.5 41.8Q412 41.8 406.7 44Q401.4 46.1 397 50.5L388.4 40.4Q395.1 34.3 402.5 31.5Q410 28.8 418.7 28.8Q432.5 28.8 440.2 35.8Q447.8 42.8 447.8 55.2V98ZM432.6 69.9V68.6H414.7Q412.3 68.6 409.8 69Q407.3 69.4 405.4 70.8Q403.9 71.9 403.1 73.5Q402.2 75.2 402.2 77.3Q402.2 81.7 405.6 84.3Q409 86.9 414.6 86.9Q419.5 86.9 423.6 84.7Q427.7 82.5 430.1 78.6Q432.6 74.8 432.6 69.9Z'/%3E%3C/svg%3E") left center / contain no-repeat;
 }
 #sapper h1,
 #sapper h2 {
-  font-family: "Geist Pixel", monospace;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.035em;
 }
 #sapper h2 {
   font-size: 1.75rem;
@@ -110,7 +101,6 @@ html body {
   height: calc(var(--sky) - 5rem);
   margin-bottom: 1.5rem;
   padding-top: clamp(1.5rem, 5vw, 3rem);
-  color: #fff;
 }
 #sapper main > header h1 {
   font-size: clamp(2.25rem, 7vw, 4rem);
@@ -120,14 +110,19 @@ html body {
   margin: 0;
   font-size: 1.0625rem;
 }
-#sapper article,
+#sapper article {
+  border-radius: 0.75rem;
+}
 #sapper .tag,
 #sapper .data {
-  border-radius: 0;
+  border-radius: 0.375rem;
 }
 #sapper article {
   padding: 1.25rem;
-  border-left-width: 4px;
+  border-width: 1px;
+}
+#sapper article.up {
+  border-left-color: var(--card-border-color) !important;
 }
 #sapper article .icon {
   display: none;
@@ -162,6 +157,17 @@ html body {
   display: none;
 }
 @media (max-width: 40rem) {
+  #sapper {
+    --sky: 26rem;
+  }
+  #sapper::before {
+    background-position: right -5rem top;
+    background-size: auto 24rem;
+    opacity: 0.9;
+  }
+  #sapper main > header {
+    padding-top: 9rem;
+  }
   #sapper form.r > div:first-child label {
     margin-left: 0;
   }

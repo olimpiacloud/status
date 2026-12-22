@@ -56,7 +56,7 @@ status-website:
   hideNavLogo: true
   favicon: https://status.olimpia.dev/olimpia-180.png
   faviconSvg: https://status.olimpia.dev/favicon.svg
-  themeUrl: https://status.olimpia.dev/olimpia.css?v=2
+  themeUrl: https://status.olimpia.dev/olimpia.css?v=3
   introTitle: Estado de Olimpia
   introMessage: Cada servicio se comprueba cada pocos minutos desde fuera de Olimpia.
   navbar:
