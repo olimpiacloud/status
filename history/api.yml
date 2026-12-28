@@ -1,7 +1,7 @@
 url: https://api.olimpia.dev/health
-status: down
-code: 404
-responseTime: 6858
-lastUpdated: 2026-12-28T17:41:38.928Z
+status: up
+code: 200
+responseTime: 18278
+lastUpdated: 2026-12-28T17:46:41.225Z
 startTime: 2026-12-18T19:55:13.305Z
 generator: Upptime <https://github.com/upptime/upptime>
