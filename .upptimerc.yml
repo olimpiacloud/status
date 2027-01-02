@@ -18,7 +18,8 @@ sites:
     icon: https://olimpia.dev/favicon.svg
   - name: Despliegues
     slug: despliegues
-    url: https://builder.olimpia.dev/
+    url: https://olimpia-builder.olimpia-cloud.workers.dev/
+    __dangerous__body_down_if_text_missing: "not_found"
     expectedStatusCodes: [404]
     icon: https://olimpia.dev/favicon.svg
   - name: Apps
