@@ -5,30 +5,37 @@
   src: url(hanken-grotesk.woff2) format("woff2");
 }
 
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(newsreader.woff2) format("woff2");
+}
+
 :root {
   color-scheme: light dark;
   --sky: 23rem;
-  --body-background-color: light-dark(#ffffff, #0a1226);
-  --body-text-color: light-dark(#071638, #e9f0fd);
-  --card-background-color: light-dark(#ffffff, #0f1930);
-  --card-border-color: light-dark(#d9e1ee, #22304f);
+  --body-background-color: light-dark(#fffaf0, #0a1226);
+  --body-text-color: light-dark(#061d55, #e9f0fd);
+  --card-background-color: light-dark(#fffdf7, #0f1930);
+  --card-border-color: light-dark(#ddd8d2, #22304f);
   --nav-background-color: transparent;
   --nav-border-bottom-color: transparent;
-  --nav-current-border-bottom-color: #1457e0;
-  --up-border-left-color: light-dark(#1457e0, #6ea8ff);
+  --nav-current-border-bottom-color: #062eb3;
+  --up-border-left-color: light-dark(#062eb3, #6ea8ff);
   --degraded-border-left-color: light-dark(#c98a12, #e3b04a);
   --down-border-left-color: light-dark(#c8372d, #f0685c);
   --down-background-color: light-dark(#fbecea, #2b1519);
   --tag-color: light-dark(#ffffff, #0a1226);
-  --tag-up-background-color: light-dark(#1457e0, #6ea8ff);
+  --tag-up-background-color: light-dark(#062eb3, #6ea8ff);
   --tag-degraded-background-color: light-dark(#8a5d08, #e3b04a);
   --tag-down-background-color: light-dark(#c8372d, #f0685c);
-  --change-background-color: light-dark(#edf3fc, #22304f);
+  --change-background-color: light-dark(#f4eddd, #22304f);
   --error-button-border-color: transparent;
-  --error-button-background-color: #1457e0;
+  --error-button-background-color: #062eb3;
   --error-button-color: #ffffff;
   --submit-button-border-color: transparent;
-  --submit-button-background-color: #1457e0;
+  --submit-button-background-color: #062eb3;
   --submit-button-color: #ffffff;
   --graph-opacity: 1;
   --graph-filter: none;
@@ -47,8 +54,7 @@ html body {
   inset: 0 0 auto;
   z-index: -1;
   height: var(--sky);
-  background: url(seda.webp) right -6rem top / auto 40rem no-repeat;
-  mask: linear-gradient(#000 55%, transparent);
+  background: linear-gradient(to right, #01184c 22%, transparent 60%), url(patagonia.webp) right 50% / max(52rem, 62%) auto no-repeat #01184c;
 }
 #sapper .container {
   max-width: 62rem;
@@ -58,15 +64,21 @@ html body {
   height: 5rem;
   margin: 0;
   padding: 0;
-  font-size: 0.9375rem;
+  color: #fff9ea;
+  font-size: 1rem;
 }
 #sapper nav .container {
   height: 100%;
 }
 #sapper nav ul a {
   padding: 0.625rem 1rem;
-  border-radius: 0.5rem;
-  background: var(--body-background-color);
+  border: 1px solid rgb(255 249 234 / 0.79);
+  border-radius: 100px;
+  color: #fff9ea;
+}
+#sapper nav ul a:hover {
+  background: #fff9ea;
+  color: #071942;
 }
 #sapper nav .logo {
   display: block;
@@ -80,11 +92,14 @@ html body {
 }
 #sapper h1,
 #sapper h2 {
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 380;
+  letter-spacing: -0.036em;
+  word-spacing: 0.045em;
 }
 #sapper h2 {
-  font-size: 1.75rem;
+  color: light-dark(#0029aa, #fff9ea);
+  font-size: 2rem;
 }
 #sapper h3 {
   margin-top: 1.5rem;
@@ -101,9 +116,10 @@ html body {
   height: calc(var(--sky) - 5rem);
   margin-bottom: 1.5rem;
   padding-top: clamp(1.5rem, 5vw, 3rem);
+  color: #fff9ea;
 }
 #sapper main > header h1 {
-  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
   line-height: 1.04;
 }
 #sapper main > header p {
@@ -158,15 +174,12 @@ html body {
 }
 @media (max-width: 40rem) {
   #sapper {
-    --sky: 26rem;
+    --sky: 29rem;
   }
   #sapper::before {
-    background-position: right -5rem top;
-    background-size: auto 24rem;
-    opacity: 0.9;
-  }
-  #sapper main > header {
-    padding-top: 9rem;
+    background:
+      linear-gradient(#01184c 48%, transparent 68%),
+      url(patagonia.webp) 88% bottom / auto 18rem no-repeat #01184c;
   }
   #sapper form.r > div:first-child label {
     margin-left: 0;
