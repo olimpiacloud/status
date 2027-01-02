@@ -41,6 +41,10 @@
   --graph-filter: none;
 }
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(#062eb3, #4f7dff) transparent;
+}
 html body {
   font-family: "Hanken Grotesk", system-ui, sans-serif;
 }
@@ -55,6 +59,15 @@ html body {
   z-index: -1;
   height: var(--sky);
   background: linear-gradient(to right, #01184c 22%, transparent 60%), url(patagonia.webp) right 50% / max(52rem, 62%) auto no-repeat #01184c;
+}
+#sapper::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--sky) - 45px) 0 auto;
+  z-index: -1;
+  height: 46px;
+  background: var(--body-background-color);
+  mask: url(rasgado.svg) 0 0 / 2400px 46px repeat-x;
 }
 #sapper .container {
   max-width: 62rem;
